@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  
+  --color-primary: var(--primary-color, #8B735B); /* Brown/Tan */
+  --color-accent: var(--accent-color, #D4AF37);  /* Gold */
+  --color-bento-bg: #FDFBF9;
+  --color-bento-muted: #F5F2F0;
+  --color-bento-border: #E8E2DE;
+}
+
+@layer base {
+  body {
+    @apply bg-bento-bg text-[#2D2926];
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: var(--font-serif);
+  }
+}
+
+.bento-card {
+  @apply bg-white border border-bento-border rounded-[2rem] shadow-sm transition-all duration-300;
+}
+
+.bento-input {
+  @apply bg-bento-muted border-none rounded-full py-2 px-6 text-sm focus:ring-1 focus:ring-accent transition-all;
+}
+

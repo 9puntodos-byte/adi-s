@@ -1,0 +1,41 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Producto",
+      "description": "Un producto del catálogo con sus detalles y precio en USD",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number", "description": "Precio en USD" },
+        "category": { "type": "string", "enum": ["Bolsos", "Maletines", "Carteras", "Sombrillas", "Lanyard", "Chapas"] },
+        "images": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "price", "category", "images"]
+    },
+    "AppConfig": {
+      "title": "Configuración de la Aplicación",
+      "description": "Configuraciones globales controladas por el administrador",
+      "type": "object",
+      "properties": {
+        "bcvRate": { "type": "number", "description": "Tasa del Banco Central de Venezuela" },
+        "whatsappNumber": { "type": "string", "description": "Número de WhatsApp para recibir pedidos" },
+        "primaryColor": { "type": "string", "description": "Color principal de la marca (hex)" },
+        "accentColor": { "type": "string", "description": "Color de acento para botones (hex)" },
+        "headerImageUrl": { "type": "string" },
+        "logoUrl": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "products": {
+      "schema": "Product",
+      "description": "Colección de productos del catálogo"
+    },
+    "config": {
+      "schema": "AppConfig",
+      "description": "Configuración única del catálogo"
+    }
+  }
+}
